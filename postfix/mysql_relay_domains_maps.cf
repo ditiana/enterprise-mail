@@ -1,0 +1,5 @@
+user = mailuser
+password = mailpassword
+hosts = localhost
+dbname = mailserver
+query = SELECT domain FROM relay_domain WHERE domain='%s'

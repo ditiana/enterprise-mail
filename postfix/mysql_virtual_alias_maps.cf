@@ -1,0 +1,5 @@
+user = mailuser
+password = mailpassword
+hosts = localhost
+dbname = mailserver
+query = SELECT goto FROM alias WHERE address='%s' AND active = '1'

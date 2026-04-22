@@ -1,0 +1,5 @@
+user = mailuser
+password = mailpassword
+hosts = localhost
+dbname = mailserver
+query = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'

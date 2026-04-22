@@ -1,0 +1,36 @@
+<?php
+$config = array();
+
+$config['db_dsnw'] = 'mysql://mailuser:mailpassword@localhost/mailserver';
+$config['default_host'] = 'ssl://localhost';
+$config['default_port'] = 993;
+$config['smtp_server'] = 'tls://localhost';
+$config['smtp_port'] = 587;
+$config['smtp_user'] = '%u';
+$config['smtp_pass'] = '%p';
+$config['support_url'] = '';
+$config['product_name'] = '企业邮箱系统';
+$config['plugins'] = array('archive', 'zipdownload', 'managesieve', 'password');
+$config['skin'] = 'elastic';
+$config['language'] = 'zh_CN';
+$config['timezone'] = 'Asia/Shanghai';
+$config['des_key'] = 'rcmail-!24ByteDESkey*Str';
+$config['enable_installer'] = false;
+$config['log_driver'] = 'file';
+$config['log_dir'] = '/var/log/roundcubemail/';
+$config['temp_dir'] = '/tmp/roundcubemail/';
+$config['force_https'] = false;
+$config['use_https'] = true;
+$config['login_autocomplete'] = 0;
+$config['password_charset'] = 'UTF-8';
+$config['password_algorithm'] = 'dovecot';
+$config['password_dovecotpw'] = '/usr/bin/doveadm pw';
+$config['password_dovecotpw_method'] = 'SHA512-CRYPT';
+$config['password_query'] = 'UPDATE mailbox SET password = %c WHERE username = %u';
+$config['managesieve_host'] = 'localhost';
+$config['managesieve_port'] = 4190;
+$config['managesieve_auth_type'] = 'PLAIN';
+$config['zipdownload_selection'] = true;
+$config['enable_spellcheck'] = true;
+$config['spellcheck_engine'] = 'pspell';
+$config['spellcheck_languages'] = array('zh_CN' => '简体中文');

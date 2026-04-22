@@ -1,0 +1,17 @@
+connect = host=localhost dbname=mailserver user=mailuser password=mailpassword
+map {
+  pattern = shared/shared-boxes/user/$user/$mailbox
+  table = user_shares
+  value_field = dummy
+
+  value_field {
+  }
+}
+map {
+  pattern = shared/shared-boxes/domain/$domain/$mailbox
+  table = domain_shares
+  value_field = dummy
+
+  value_field {
+  }
+}

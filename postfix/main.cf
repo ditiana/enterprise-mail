@@ -1,0 +1,74 @@
+queue_directory = /var/spool/postfix
+command_directory = /usr/sbin
+daemon_directory = /usr/libexec/postfix
+data_directory = /var/lib/postfix
+mail_owner = postfix
+default_privs = nobody
+myhostname = mail.yourdomain.com
+mydomain = yourdomain.com
+myorigin = $mydomain
+inet_interfaces = all
+inet_protocols = ipv4
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+mynetworks = 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+relay_domains = 
+home_mailbox = Maildir/
+mail_spool_directory = /var/mail
+mailbox_command = 
+smtpd_banner = $myhostname ESMTP
+debug_peer_level = 2
+debug_peer_list = 
+unknown_local_recipient_reject_code = 550
+relayhost = 
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+mailbox_size_limit = 52428800
+message_size_limit = 52428800
+recipient_delimiter = +
+compatibility_level = 3.6
+
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_local_domain = $myhostname
+smtpd_recipient_restrictions = permit_mynetworks, permit_sasl_authenticated, reject_unauth_destination, reject_unknown_sender_domain
+smtpd_sender_restrictions = reject_unknown_sender_domain, reject_sender_login_mismatch
+
+smtpd_tls_cert_file = /etc/pki/tls/certs/mail.crt
+smtpd_tls_key_file = /etc/pki/tls/private/mail.key
+smtpd_tls_security_level = may
+smtpd_tls_auth_only = no
+smtpd_tls_wrappermode = no
+tls_random_source = dev:/dev/urandom
+
+smtp_tls_security_level = may
+smtp_tls_wrappermode = no
+
+smtputf8_enable = no
+
+content_filter = smtp-amavis:[127.0.0.1]:10024
+receive_override_options = no_address_mappings
+
+virtual_alias_domains = 
+virtual_alias_maps = proxy:mysql:/etc/postfix/mysql_virtual_alias_maps.cf
+virtual_mailbox_domains = proxy:mysql:/etc/postfix/mysql_virtual_mailbox_maps.cf
+virtual_mailbox_base = /var/vmail
+virtual_mailbox_limit = 52428800
+virtual_minimum_uid = 5000
+virtual_transport = virtual
+virtual_uid_maps = static:5000
+virtual_gid_maps = static:5000
+
+relay_domains = proxy:mysql:/etc/postfix/mysql_relay_domains_maps.cf
+
+default_process_limit = 100
+default_pool_size = 100
+default_destination_concurrency_limit = 20
+default_destination_rate_delay = 1s
+
+address_verify_map = btree:/var/lib/postfix/verify
+queue_min_free = 120000000
+default_reply_filter = 
+
+smtputf8_enable = no

@@ -1,0 +1,29 @@
+/var/log/dovecot.log {
+    daily
+    rotate 30
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 640 vmail vmail
+}
+
+/var/log/dovecot-info.log {
+    daily
+    rotate 30
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 640 vmail vmail
+}
+
+/var/log/dovecot-debug.log {
+    daily
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 640 vmail vmail
+}
